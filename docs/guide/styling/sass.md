@@ -61,15 +61,36 @@ Use `@forward 'vuetify/settings' with (...)` instead of `@use` if you also want 
 Do not configure Vuetify with `@use 'vuetify' with (...)` (or `@use 'vuetify/styles' with (...)`) in a file listed in the Nuxt `css` option, and do not add `vuetify/styles` to `css` yourself.
 :::
 
-The Vuetify documentation suggests `@use 'vuetify' with (...)` for projects that set up the styles manually. This module already adds Vuetify's styles for you, so that file becomes a second, differently configured copy:
+Vuetify's own SASS guide sets `$utilities`, `$color-pack` and `$reset` with `@use 'vuetify' with (...)`, in a stylesheet that you load instead of `vuetify/styles`. This module already adds Vuetify's styles for you, so such a file becomes a second, differently configured copy:
 
-- without `styles.configFile`, the module adds the precompiled `vuetify/styles/core`, which ignores SASS variables;
+- without `styles.configFile`, the module adds the precompiled `vuetify/styles` (`vuetify/styles/core` on Vuetify 4), which ignores SASS variables;
 - with `styles.configFile`, the module adds the styles compiled with your settings file.
 
-In both cases the module's copy is loaded after your `css` entries and sits in the same cascade layer, so it wins. The typical symptom is that component variables apply while global ones such as `$body-font-family` or `$font-size-root` fall back to the defaults (`Roboto`, `1rem`). Move those variables to the settings file to fix it.
+In both cases the module's copy is loaded after your `css` entries and sits in the same cascade layer, so it wins. The typical symptom is that component variables apply while global ones such as `$body-font-family` or `$font-size-root` fall back to the defaults (`Roboto`, `1rem`). Move those variables to the settings file to fix it. That includes `$utilities`, `$color-pack` and `$reset`: they work the same in `@use 'vuetify/settings' with (...)`.
 
 ### Things to know
 
 - **`$typography` is merged.** Vuetify deep-merges your map into its defaults, so you only need to list the text styles and keys you change.
 - **Fonts are not loaded for you.** `$body-font-family` and `$heading-font-family` only set `font-family`; Vuetify does not emit `@font-face`. Load the fonts separately, for example with [`@nuxt/fonts`](https://fonts.nuxt.com/).
 - **Compilation is slower than the precompiled CSS.** See [Experimental Cache](/guide/styling/caching).
+
+## Without SASS on Vuetify 4
+
+Some common changes do not need a settings file at all, so you can keep the faster precompiled CSS.
+
+**Utilities and colors.** Turn them off with the `styles.utilities` and `styles.colors` module options, see [Vuetify 4 Features](/guide/styling/common-setup#vuetify-4-features). These options apply to the precompiled CSS only; with `styles.configFile`, set `$utilities` and `$color-pack` in the settings file instead.
+
+**Fonts (Vuetify 4.1+).** The default font families read the `--v-font-body` and `--v-font-heading` CSS custom properties, so you can set them in your own CSS, for example in a file listed in the Nuxt `css` option:
+
+::: code-group
+
+```css [assets/main.css]
+:root {
+  --v-font-body: 'Work Sans', sans-serif;
+  --v-font-heading: 'Mulish', sans-serif;
+}
+```
+
+:::
+
+If you set `$body-font-family` in the settings file, it replaces that default and `--v-font-body` no longer has any effect; the same goes for `$heading-font-family` and `--v-font-heading`. Use one approach or the other.
