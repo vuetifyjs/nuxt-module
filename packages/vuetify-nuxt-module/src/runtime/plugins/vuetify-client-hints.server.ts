@@ -1,7 +1,6 @@
 import type { Plugin } from '#app'
 import type { SSRClientHints } from './types'
 import type { UnwrapNestedRefs } from 'vue'
-import { setResponseHeader } from 'h3'
 import {
   type SSRClientHintsConfiguration,
   ssrClientHintsConfiguration,
@@ -11,8 +10,8 @@ import {
   defineNuxtPlugin,
   useCookie,
   useNuxtApp,
-  useRequestEvent,
   useRequestHeaders,
+  useResponseHeader,
   useState,
 } from '#imports'
 import { VuetifyHTTPClientHints } from './client-hints'
@@ -341,12 +340,14 @@ function writeClientHintsResponseHeaders (
   }
 
   const nuxtApp = useNuxtApp()
-  const callback = () => {
-    const event = useRequestEvent(nuxtApp)
+  // Nuxt's `useResponseHeader` uses the h3 its Nitro server runs on; a bare `h3`
+  // import may resolve to another hoisted major (h3 v2 via @nuxt/devtools) whose
+  // `setResponseHeader` crashes on the server's event.
+  const callback = () => nuxtApp.runWithContext(() => {
     for (const [key, value] of Object.entries(headers)) {
-      setResponseHeader(event, key, value)
+      useResponseHeader(key).value = value
     }
-  }
+  })
   const unhook = nuxtApp.hooks.hookOnce('app:rendered', callback)
   nuxtApp.hooks.hookOnce('app:error', () => {
     unhook()
