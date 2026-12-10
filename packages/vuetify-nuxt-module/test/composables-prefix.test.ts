@@ -245,6 +245,26 @@ describe('registerComposableImports', () => {
     expect(calls).toEqual([])
   })
 
+  it.each([
+    ['an explicit list', ['useLayout']],
+    ['true', true],
+  ] as const)('does not notify when the rename was requested via %s (#392)', (_, prefix) => {
+    const stub = createStubNuxt()
+    const calls: unknown[] = []
+    registerComposableImports(stub.nuxt, {
+      composables: ['useLayout'],
+      prefix: prefix as string[] | boolean,
+      toImport: ({ name, as }) => ({ name, as, from: 'vuetify' }),
+      onPrefixed: renames => calls.push(renames),
+    })
+
+    stub.emit('imports:sources', NUXT_LAYOUT_PRESETS)
+    expect(stub.emit('imports:extend', [] as any[])).toEqual([
+      { name: 'useLayout', as: 'useVLayout', from: 'vuetify' },
+    ])
+    expect(calls).toEqual([])
+  })
+
   it('appends to imports already present in the array', () => {
     const stub = createStubNuxt()
     registerComposableImports(stub.nuxt, {
