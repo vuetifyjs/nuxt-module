@@ -13,7 +13,7 @@ const labComponents = {
   VSplitBtn: { from: 'labs/VSplitBtn' },
 }
 
-function makeCtx (vuetifyOptions: Record<string, unknown>) {
+function makeCtx (vuetifyOptions: Record<string, unknown>, labs: Record<string, unknown> = labComponents) {
   return {
     isDev: false,
     isSSR: false,
@@ -21,7 +21,7 @@ function makeCtx (vuetifyOptions: Record<string, unknown>) {
     vuetifyGte: () => true,
     logger: { warn: vi.fn() },
     componentsPromise: Promise.resolve(components),
-    labComponentsPromise: Promise.resolve(labComponents),
+    labComponentsPromise: Promise.resolve(labs),
     vuetifyOptions,
   } as any
 }
@@ -64,5 +64,32 @@ describe('vuetifyConfigurationPlugin labComponents', () => {
     const code = await loadModule(ctx)
     expect(code).not.toContain('VNope')
     expect(ctx.logger.warn).toHaveBeenCalledExactlyOnceWith('Lab Component VNope not found in Vuetify.')
+  })
+
+  it('registers all lab components with labComponents: true', async () => {
+    const ctx = makeCtx({ labComponents: true })
+    const code = await loadModule(ctx)
+    expect(code).toContain('import * as labsComponents from \'vuetify/labs/components\'')
+    expect(code).toContain('options.components = {...labsComponents}')
+    expect(ctx.logger.warn).not.toHaveBeenCalled()
+  })
+
+  // Vuetify 4.4 promoted every lab component to core: `importMap-labs.json` is `{ components: {} }`.
+  it('skips the labs import and warns for labComponents: true when labs is empty', async () => {
+    const ctx = makeCtx({ components: ['VBtn'], labComponents: true }, {})
+    const code = await loadModule(ctx)
+    expect(code).not.toContain('vuetify/labs/components')
+    expect(code).not.toContain('labsComponents')
+    expect(code).toContain('options.components = {VBtn}')
+    expect(ctx.logger.warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('`labComponents: true` registers nothing'))
+  })
+
+  it('registers promoted components from vuetify/components when labs is empty', async () => {
+    const ctx = makeCtx({ labComponents: ['VAvatarGroup'] }, {})
+    const code = await loadModule(ctx)
+    expect(code).toContain('import {VAvatarGroup} from \'vuetify/components/VAvatarGroup\'')
+    expect(code).not.toContain('vuetify/labs/')
+    expect(code).toContain('options.components = {VAvatarGroup}')
+    expect(ctx.logger.warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('VAvatarGroup has been promoted'))
   })
 })

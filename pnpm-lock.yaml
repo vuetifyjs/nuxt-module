@@ -223,8 +223,8 @@ catalogs:
       specifier: ^3.3.11
       version: 3.3.11
     vuetify:
-      specifier: ^4.3.4
-      version: 4.3.4
+      specifier: ^4.4.0
+      version: 4.4.0
     workbox-build:
       specifier: ^7.4.1
       version: 7.4.1
@@ -365,7 +365,7 @@ importers:
         version: 3.7.2
       vuetify:
         specifier: 'catalog:'
-        version: 4.3.4(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+        version: 4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
     devDependencies:
       '@nuxt/devtools':
         specifier: 'catalog:'
@@ -466,7 +466,7 @@ importers:
         version: 4.5.2(magic-string@1.2.2)(magicast@0.5.4)(oxc-parser@0.141.0)(rolldown@1.2.5)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26)))
       '@vuetify/loader-shared':
         specifier: 'catalog:'
-        version: 2.1.2(vue@3.5.41(typescript@5.9.3))(vuetify@4.3.4(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))
+        version: 2.1.2(vue@3.5.41(typescript@5.9.3))(vuetify@4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))
       '@vuetify/unplugin-styles':
         specifier: 'catalog:'
         version: 1.0.0-rc.1(@nuxt/kit@4.5.2(magic-string@1.2.2)(magicast@0.5.4)(oxc-parser@0.141.0)(rolldown@1.2.5)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))))(@nuxt/schema@4.5.2)(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(sass-embedded@1.103.1)(sass@1.103.1)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))
@@ -581,7 +581,7 @@ importers:
         version: 3.3.11(typescript@5.9.3)
       vuetify:
         specifier: 'catalog:'
-        version: 4.3.4(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+        version: 4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
 
   packages/vuetify-nuxt-module/test/fixtures/basic-vuetify3:
     dependencies:
@@ -5243,6 +5243,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -8299,10 +8300,10 @@ packages:
       webpack-plugin-vuetify:
         optional: true
 
-  vuetify@4.3.4:
-    resolution: {integrity: sha512-7x32y/ZIUuKhcfTxgVaQ/oweISGHeVaZCauut/MsUmOKwG/nLEUiSvZcbQy+9j2D2MK3zprBXstK1QELCRqWsQ==}
+  vuetify@4.4.0:
+    resolution: {integrity: sha512-t8xNtOfuvw0qONEiFwSx5PeS1xPkcJNo4DPfu0X7s9DTt/XIkN3Qtd1d1KFHTmziCmgcv2Dih12/guxf3neVzw==}
     peerDependencies:
-      typescript: '>=4.7'
+      typescript: '>=5.4'
       vite-plugin-vuetify: '>=2.1.0'
       vue: ^3.5.0 || ^3.6.0-0
       webpack-plugin-vuetify: '>=3.1.0'
@@ -13117,11 +13118,11 @@ snapshots:
 
   '@vue/shared@3.5.41': {}
 
-  '@vuetify/loader-shared@2.1.2(vue@3.5.41(typescript@5.9.3))(vuetify@4.3.4(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))':
+  '@vuetify/loader-shared@2.1.2(vue@3.5.41(typescript@5.9.3))(vuetify@4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))':
     dependencies:
       upath: 2.0.1
       vue: 3.5.41(typescript@5.9.3)
-      vuetify: 4.3.4(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
+      vuetify: 4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
 
   '@vuetify/unplugin-styles@1.0.0-rc.1(@nuxt/kit@4.5.2(magic-string@1.2.2)(magicast@0.5.4)(oxc-parser@0.141.0)(rolldown@1.2.5)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))))(@nuxt/schema@4.5.2)(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(sass-embedded@1.103.1)(sass@1.103.1)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))':
     dependencies:
@@ -19058,7 +19059,7 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
-  vuetify@4.3.4(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)):
+  vuetify@4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)):
     dependencies:
       '@vuetify/v0': 1.4.0(@vue/devtools-api@8.2.1)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
       vue: 3.5.41(typescript@5.9.3)

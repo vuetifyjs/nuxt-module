@@ -12,6 +12,12 @@ The module supports Vuetify [labs components](https://vuetifyjs.com/en/labs/intr
 
 You can register all lab components or only the ones you need. Please check the [lab component definition](https://github.com/vuetifyjs/nuxt-module/blob/main/packages/vuetify-nuxt-module/src/types.ts#L145-L146) for more details.
 
+::: warning Vuetify 4.4+
+Vuetify 4.4 promoted every lab component to the core framework, so `vuetify/labs` is empty:
+- `labComponents: true` registers nothing (the module logs a warning).
+- a component listed in `labComponents` that is now in core (for example `VSplitBtn` or `VMaskInput`) is registered from `vuetify/components`, with a warning to move it to [`components`](/guide/features/globals/global-components).
+:::
+
 ## Examples
 
 ### Registering all the lab components
