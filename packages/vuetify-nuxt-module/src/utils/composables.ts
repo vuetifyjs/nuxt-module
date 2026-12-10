@@ -146,7 +146,10 @@ export interface RegisterComposableImportsOptions {
   prefix: PrefixComposables | undefined
   /** Turns a resolved entry into the full import descriptor Nuxt expects. */
   toImport: (entry: ComposableImport) => ImportEntry
-  /** Called once, on the first regeneration that actually renames something. */
+  /**
+   * Called once, on the first regeneration that renames something because of a
+   * collision (`'auto'` mode). Renames the user asked for explicitly are not reported.
+   */
   onPrefixed?: (renames: { name: string, as: string }[]) => void
 }
 
@@ -176,7 +179,7 @@ export function registerComposableImports (nuxt: Nuxt, options: RegisterComposab
 
     imports.push(...resolved.map(entry => toImport(entry)))
 
-    if (!notified && onPrefixed) {
+    if (!notified && onPrefixed && (prefix ?? 'auto') === 'auto') {
       const renames = resolved.filter((entry): entry is Required<ComposableImport> => !!entry.as)
       if (renames.length > 0) {
         notified = true
