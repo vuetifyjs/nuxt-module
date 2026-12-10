@@ -18,11 +18,14 @@ describe('resolveDateFnsLocaleName', () => {
     expect(resolveDateFnsLocaleName('ar')).toEqual({ name: 'ar', fallback: false })
     expect(resolveDateFnsLocaleName('da')).toEqual({ name: 'da', fallback: false })
     expect(resolveDateFnsLocaleName('km')).toEqual({ name: 'km', fallback: false })
+    expect(resolveDateFnsLocaleName('uz')).toEqual({ name: 'uz', fallback: false })
   })
 
   it('falls back to enUS for undefined or unknown codes', () => {
     expect(resolveDateFnsLocaleName(undefined)).toEqual({ name: 'enUS', fallback: true })
     expect(resolveDateFnsLocaleName('')).toEqual({ name: 'enUS', fallback: true })
     expect(resolveDateFnsLocaleName('klingon')).toEqual({ name: 'enUS', fallback: true })
+    // Vuetify ships Tajik (4.4+), date-fns does not.
+    expect(resolveDateFnsLocaleName('tg')).toEqual({ name: 'enUS', fallback: true })
   })
 })

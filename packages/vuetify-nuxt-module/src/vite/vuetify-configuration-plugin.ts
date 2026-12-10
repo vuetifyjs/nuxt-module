@@ -215,8 +215,13 @@ async function buildConfiguration (ctx: VuetifyNuxtContext) {
   if (labComponents) {
     const useLabComponents: LabComponentName[] = []
     if (typeof labComponents === 'boolean') {
-      config.imports.push('import * as labsComponents from \'vuetify/labs/components\'')
-      config.labComponents.add('*')
+      // Vuetify 4.4 promoted every lab component to core, leaving labs empty.
+      if (Object.keys(await labComponentsPromise).length === 0) {
+        logger.warn('Vuetify has no lab components: `labComponents: true` registers nothing, register the components you need with `components` instead.')
+      } else {
+        config.imports.push('import * as labsComponents from \'vuetify/labs/components\'')
+        config.labComponents.add('*')
+      }
       if (!ctx.vuetifyGte('3.4.0')) {
         addDatePicker = false
       }
@@ -234,7 +239,7 @@ async function buildConfiguration (ctx: VuetifyNuxtContext) {
         const componentEntry = importMapLabComponents[component]
         const from = componentEntry?.from
         if (!from) {
-          // Promoted from labs to core (e.g. VAvatarGroup/VHighlight/VProgress in 4.3):
+          // Promoted from labs to core (e.g. VAvatarGroup/VHighlight/VProgress in 4.3, all of labs in 4.4):
           // register it from `vuetify/components` instead of dropping it.
           const bucket = importMapComponents[component]?.from?.split('/', 2)[1]
           if (bucket) {

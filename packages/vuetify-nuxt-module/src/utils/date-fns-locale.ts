@@ -23,7 +23,7 @@ const DATE_FNS_SUPPORTED = new Set<string>([
   'af', 'ar', 'az', 'bg', 'ca', 'ckb', 'cs', 'da', 'de', 'el', 'enUS', 'es',
   'et', 'faIR', 'fi', 'fr', 'he', 'hr', 'hu', 'id', 'it', 'ja', 'km', 'ko',
   'lt', 'lv', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'srLatn',
-  'sv', 'th', 'tr', 'uk', 'vi', 'zhCN', 'zhTW',
+  'sv', 'th', 'tr', 'uk', 'uz', 'vi', 'zhCN', 'zhTW',
 ])
 
 export interface ResolvedDateFnsLocale {
