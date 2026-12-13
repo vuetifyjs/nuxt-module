@@ -1,8 +1,7 @@
 import type { DateTimeFormats, NumberFormats, PluralizationRules } from '@intlify/core-base'
 import type { LocaleObject } from '@nuxtjs/i18n'
-import process from 'node:process'
 
-const multipleJson = process.env.MULTIPLE_LANG_FILES === 'true'
+const multipleJson = globalThis.process?.env?.MULTIPLE_LANG_FILES === 'true'
 
 const countryLocaleVariants: Record<string, LocaleObject[]> = {
   ar: [

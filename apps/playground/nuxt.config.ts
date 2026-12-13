@@ -24,7 +24,7 @@ export default defineNuxtConfig({
     // pages: undefined,
     skipSettingLocaleOnNavigate: false,
     // debug: true,
-    vueI18n: './config/i18n.config.ts',
+    vueI18n: '../config/i18n.config.ts',
   },
   css: ['~/layers.css', '~/app.css'],
   vuetify: {
