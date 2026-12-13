@@ -20,9 +20,6 @@
 
   const ssrClientHints = useNuxtApp().$ssrClientHints
 
-  // Nuxt 4.7 dev with the Vite Environment API can omit v-show styles from SSR render functions.
-  const collapsedPanelStyle = import.meta.server ? { display: 'none' } : undefined
-
   const formData = reactive({
     name: '',
     email: '',
@@ -208,7 +205,7 @@
       <v-col cols="12">
         <v-expansion-panels>
           <v-expansion-panel title="SSR Client Hints & Configuration">
-            <v-expansion-panel-text :style="collapsedPanelStyle">
+            <v-expansion-panel-text>
               <v-row>
                 <v-col cols="12" md="6">
                   <div class="text-subtitle-2 mb-2">Client Hints</div>
