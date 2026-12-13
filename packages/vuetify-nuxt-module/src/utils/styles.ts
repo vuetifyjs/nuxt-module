@@ -19,6 +19,21 @@ import { isAbsolute, resolve } from 'pathe'
 const VUETIFY4_CASCADE_LAYERS = '@layer vuetify-core,vuetify-components,vuetify-overrides,vuetify-utilities,vuetify-final;'
 
 /**
+ * Whether the module adds Vuetify's global styles (reset, typography,
+ * utilities, colors) to `nuxt.options.css`, i.e. to every page.
+ *
+ * `false` for `styles: 'none'` and for `styles: { global: false }`. With the
+ * latter the app imports `vuetify/styles` itself (e.g. in one layout), while
+ * component styles keep loading with their components.
+ */
+export function addsGlobalStyles (styles: MOptions['styles']): boolean {
+  if (styles === 'none' || (styles as unknown) === false) {
+    return false
+  }
+  return typeof styles !== 'object' || styles === null || styles.global !== false
+}
+
+/**
  * Establishing layer-order `<style>` to inline into the SSR'd `<head>` so the
  * cascade-layer priority is parsed before any runtime-injected component style.
  *

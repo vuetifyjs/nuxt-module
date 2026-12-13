@@ -67,6 +67,49 @@ export default defineNuxtConfig({
 
 When using `configFile`, you can also enable [Experimental Caching](/guide/styling/caching) to improve build performance.
 
+### Global Styles in One Layout
+
+By default, the module adds Vuetify's global styles (reset, typography, utilities and colors) to every page, and component styles load with the components that use them. If only part of your app uses Vuetify, set `global` to `false` and import the global styles in the layout that uses Vuetify. Pages with other layouts then get no Vuetify styles.
+
+```ts
+export default defineNuxtConfig({
+  modules: ['vuetify-nuxt-module'],
+  vuetify: {
+    moduleOptions: {
+      styles: {
+        global: false
+        // works with `configFile` too
+      }
+    }
+  }
+})
+```
+
+```vue
+<!-- layouts/vuetify.vue -->
+<script setup lang="ts">
+import 'vuetify/styles'
+</script>
+
+<template>
+  <v-app>
+    <slot />
+  </v-app>
+</template>
+```
+
+Pages that use Vuetify select this layout with `definePageMeta({ layout: 'vuetify' })`.
+
+With `configFile`, the `vuetify/styles` import is compiled with your settings file, and so are the component styles. With `global: false` the `colors` and `utilities` options are ignored: you choose what to import.
+
+A few things to keep in mind:
+
+- **Use Vuetify components only on pages with this layout.** A Vuetify component in `app.vue`, `error.vue` or another layout brings its styles to those pages too.
+- **Add `no-prefetch` to links that lead to Vuetify pages.** By default `<NuxtLink>` prefetches the target page and its layout as soon as the link is visible, which loads their styles on the current page.
+- **Styles loaded in the browser are never removed.** After client-side navigation to a Vuetify page, its styles stay when the user goes back to another page. Leave the Vuetify pages with a full page load (a plain `<a href>`) if that matters.
+- **The theme stylesheet is on every page.** Vuetify adds it at runtime: the theme's CSS variables and the `bg-*` / `text-*` classes for theme colors.
+- **Check the result in a production build.** In development, Nuxt links the styles of lazy-loaded layouts on every page.
+
 ### Cascade Layers
 
 Vuetify 4 organizes its styles with [CSS cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer). Because component styles are injected on demand, their relative order — and therefore layer priority — would otherwise depend on injection order, which is non-deterministic in dev and chunk-dependent in production. This can let Vuetify's reset outrank component rules (for example a `<v-btn size="small">` rendering at the wrong font size).

@@ -1,0 +1,6 @@
+@use 'vuetify/settings' with (
+  // global styles
+  $body-font-family: ('Comic Sans MS', sans-serif),
+  // component styles
+  $button-text-transform: uppercase,
+);
