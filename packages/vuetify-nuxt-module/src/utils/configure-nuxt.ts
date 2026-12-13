@@ -6,7 +6,7 @@ import { isAbsolute } from 'pathe'
 import { RESOLVED_VIRTUAL_MODULES } from '../vite/constants'
 import { registerComposableImports } from './composables'
 import { toKebabCase } from './index'
-import { applyCascadeLayersHeadStyle, resolveVuetifyConfigFile } from './styles'
+import { addsGlobalStyles, applyCascadeLayersHeadStyle, resolveVuetifyConfigFile } from './styles'
 import { addVuetifyNuxtPlugins } from './vuetify-nuxt-plugins'
 
 /**
@@ -21,6 +21,49 @@ export function toSassImportUrl (path: string): string {
 
 export function getTemplate (source: string, settings: string | null): string {
   return [settings ? `@use '${toSassImportUrl(settings)}';` : '', `@use '${source}';`].filter(Boolean).join('\n')
+}
+
+/**
+ * Resolve `styles.configFile` and add Vuetify's global styles to every page,
+ * unless `styles` is `'none'` or `{ global: false }`. In the latter case the
+ * app imports `vuetify/styles` itself, and with `configFile` set,
+ * unplugin-styles compiles that import with the settings.
+ */
+async function configureStyles (nuxt: Nuxt, ctx: VuetifyNuxtContext) {
+  const { styles } = ctx.moduleOptions
+
+  if (typeof styles === 'object' && styles !== null && 'configFile' in styles) {
+    const configFile = resolveVuetifyConfigFile(styles.configFile, nuxt)
+    ctx.stylesConfigFile = await resolvePath(configFile)
+  }
+
+  if (!addsGlobalStyles(styles)) {
+    return
+  }
+
+  nuxt.options.css ??= []
+  if (ctx.stylesConfigFile) {
+    const a = addTemplate({
+      // Write to disk: without `write` Nuxt serves the template from its
+      // virtual FS, which 404s on Windows/SSR when the browser requests the
+      // real file (#363). Nest under `vuetify/` to match unplugin-styles.
+      write: true,
+      filename: 'vuetify/vuetify.settings.scss',
+      getContents: async () => getTemplate('vuetify/styles', ctx.stylesConfigFile!),
+    })
+    nuxt.options.css.push(a.dst)
+  } else if (ctx.vuetifyGte('4.0.0')) {
+    const toggles = typeof styles === 'object' && styles !== null && !('configFile' in styles) ? styles : undefined
+    nuxt.options.css.push(await resolvePath('vuetify/styles/core'))
+    if (styles === true || (toggles !== undefined && toggles.utilities !== false)) {
+      nuxt.options.css.push(await resolvePath('vuetify/styles/utilities'))
+    }
+    if (styles === true || (toggles !== undefined && toggles.colors !== false)) {
+      nuxt.options.css.push(await resolvePath('vuetify/styles/colors'))
+    }
+  } else {
+    nuxt.options.css.push(await resolvePath('vuetify/styles'))
+  }
 }
 
 export async function configureNuxt (
@@ -41,32 +84,7 @@ export async function configureNuxt (
     ctx.enableRules = ctx.vuetifyGte('3.8.0')
   }
 
-  if (styles !== 'none' && (styles as any) !== false) {
-    nuxt.options.css ??= []
-    if (typeof styles === 'object' && 'configFile' in styles) {
-      const configFile = resolveVuetifyConfigFile(styles.configFile, nuxt)
-      ctx.stylesConfigFile = await resolvePath(configFile)
-      const a = addTemplate({
-        // Write to disk: without `write` Nuxt serves the template from its
-        // virtual FS, which 404s on Windows/SSR when the browser requests the
-        // real file (#363). Nest under `vuetify/` to match unplugin-styles.
-        write: true,
-        filename: 'vuetify/vuetify.settings.scss',
-        getContents: async () => getTemplate('vuetify/styles', ctx.stylesConfigFile!),
-      })
-      nuxt.options.css.push(a.dst)
-    } else if (ctx.vuetifyGte('4.0.0')) {
-      nuxt.options.css.push(await resolvePath('vuetify/styles/core'))
-      if (styles === true || (typeof styles === 'object' && styles?.utilities !== false)) {
-        nuxt.options.css.push(await resolvePath('vuetify/styles/utilities'))
-      }
-      if (styles === true || (typeof styles === 'object' && styles?.colors !== false)) {
-        nuxt.options.css.push(await resolvePath('vuetify/styles/colors'))
-      }
-    } else {
-      nuxt.options.css.push(await resolvePath('vuetify/styles'))
-    }
-  }
+  await configureStyles(nuxt, ctx)
 
   // Inline the establishing cascade-layer order into the SSR'd <head> so layer
   // priority is parsed before any runtime-injected component <style>. Otherwise

@@ -302,9 +302,23 @@ export interface MOptions {
     experimental?: {
       cache?: boolean
     }
+    /**
+     * Add Vuetify's global styles to every page.
+     *
+     * Set to `false` to import them yourself, for example with
+     * `import 'vuetify/styles'` in the layout that uses Vuetify. The global
+     * styles are then compiled with `configFile` wherever you import them.
+     * Component styles still load with the components that use them.
+     *
+     * @default true
+     * @since v1.0.0
+     */
+    global?: boolean
   } | {
     /**
      * Include the standard colors palette?
+     *
+     * Ignored when `global` is `false`.
      *
      * @default true
      */
@@ -312,9 +326,22 @@ export interface MOptions {
     /**
      * Include the standard utilities?
      *
+     * Ignored when `global` is `false`.
+     *
      * @default true
      */
     utilities?: boolean
+    /**
+     * Add Vuetify's global styles (core, utilities, colors) to every page.
+     *
+     * Set to `false` to import them yourself, for example with
+     * `import 'vuetify/styles'` in the layout that uses Vuetify. Component
+     * styles still load with the components that use them.
+     *
+     * @default true
+     * @since v1.0.0
+     */
+    global?: boolean
   }
   /**
    * Establishing CSS cascade-layer order, inlined into the SSR'd `<head>`.
