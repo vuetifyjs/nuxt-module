@@ -47,6 +47,12 @@ describe('styles: { configFile, global: false }', async () => {
     expect(css).toContain('Comic Sans MS')
   })
 
+  it('compiles a `vuetify/styles/core` import with the settings file', async () => {
+    const css = await pageCss('/core')
+    expect(css).toContain('Comic Sans MS')
+    expect(css).not.toMatch(/"?Roboto"?,\s*sans-serif/)
+  })
+
   it('compiles component styles with the settings file', async () => {
     const css = await pageCss('/scoped')
     expect(css).toMatch(/\.v-btn\b/)

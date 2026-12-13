@@ -44,7 +44,7 @@ catalog:
   '@vite-pwa/assets-generator': ^1.0.2
   '@vite-pwa/vitepress': ^1.1.0
   '@vuetify/loader-shared': ^2.1.2
-  '@vuetify/unplugin-styles': ^1.0.0-rc.1
+  '@vuetify/unplugin-styles': ^1.0.0-rc.2
   bumpp: ^12.2.1
   conventional-github-releaser: ^3.1.5
   date-fns: ^4.4.0
@@ -105,3 +105,5 @@ allowBuilds:
 catalogs:
   vuetify3:
     vuetify: ^3.7.0
+minimumReleaseAgeExclude:
+  - '@vuetify/unplugin-styles@1.0.0-rc.2'

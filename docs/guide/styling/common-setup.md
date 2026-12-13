@@ -100,7 +100,7 @@ import 'vuetify/styles'
 
 Pages that use Vuetify select this layout with `definePageMeta({ layout: 'vuetify' })`.
 
-With `configFile`, the `vuetify/styles` import is compiled with your settings file, and so are the component styles. With `global: false` the `colors` and `utilities` options are ignored: you choose what to import.
+With `global: false` the `colors` and `utilities` options are ignored: you choose what to import. On Vuetify 4 you can import `vuetify/styles/core`, `vuetify/styles/utilities` and `vuetify/styles/colors` separately instead of `vuetify/styles`. With `configFile`, these imports are compiled with your settings file, and so are the component styles.
 
 A few things to keep in mind:
 

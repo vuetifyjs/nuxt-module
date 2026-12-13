@@ -112,8 +112,8 @@ catalogs:
       specifier: ^2.1.2
       version: 2.1.2
     '@vuetify/unplugin-styles':
-      specifier: ^1.0.0-rc.1
-      version: 1.0.0-rc.1
+      specifier: ^1.0.0-rc.2
+      version: 1.0.0-rc.2
     bumpp:
       specifier: ^12.2.1
       version: 12.2.1
@@ -469,7 +469,7 @@ importers:
         version: 2.1.2(vue@3.5.41(typescript@5.9.3))(vuetify@4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3)))
       '@vuetify/unplugin-styles':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1(@nuxt/kit@4.5.2(magic-string@1.2.2)(magicast@0.5.4)(oxc-parser@0.141.0)(rolldown@1.2.5)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))))(@nuxt/schema@4.5.2)(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(sass-embedded@1.103.1)(sass@1.103.1)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))
+        version: 1.0.0-rc.2(@nuxt/kit@4.5.2(magic-string@1.2.2)(magicast@0.5.4)(oxc-parser@0.141.0)(rolldown@1.2.5)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))))(@nuxt/schema@4.5.2)(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(sass-embedded@1.103.1)(sass@1.103.1)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))
       defu:
         specifier: 'catalog:'
         version: 6.1.7
@@ -3752,8 +3752,8 @@ packages:
       vue: ^3.0.0
       vuetify: '>=3'
 
-  '@vuetify/unplugin-styles@1.0.0-rc.1':
-    resolution: {integrity: sha512-Oo1+ztrpZXJ1vg/to7+6YaiPKtIKvYc9TiNgPWKN2uEw9I627hsPlCXg0FzmxfzJIQ11eDxows7NMJhaAglehA==}
+  '@vuetify/unplugin-styles@1.0.0-rc.2':
+    resolution: {integrity: sha512-dlJw4pcEQWxd4WPzumUte+cZ8Ubzgp43KkXiDn6F81JdOGzkfZYE1mztUf6S1HfwEfFX9BOhkdMPjdwYSfhgVw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@nuxt/kit': ^3 || ^4
@@ -13124,7 +13124,7 @@ snapshots:
       vue: 3.5.41(typescript@5.9.3)
       vuetify: 4.4.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue-i18n@11.4.8(vue@3.5.41(typescript@5.9.3)))(vue@3.5.41(typescript@5.9.3))
 
-  '@vuetify/unplugin-styles@1.0.0-rc.1(@nuxt/kit@4.5.2(magic-string@1.2.2)(magicast@0.5.4)(oxc-parser@0.141.0)(rolldown@1.2.5)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))))(@nuxt/schema@4.5.2)(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(sass-embedded@1.103.1)(sass@1.103.1)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))':
+  '@vuetify/unplugin-styles@1.0.0-rc.2(@nuxt/kit@4.5.2(magic-string@1.2.2)(magicast@0.5.4)(oxc-parser@0.141.0)(rolldown@1.2.5)(unplugin@3.3.0(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))))(@nuxt/schema@4.5.2)(esbuild@0.28.2)(rolldown@1.2.5)(rollup@4.62.5)(sass-embedded@1.103.1)(sass@1.103.1)(vite@8.2.2)(webpack@5.107.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.26))':
     dependencies:
       pathe: 2.0.3
       semver: 7.8.5
