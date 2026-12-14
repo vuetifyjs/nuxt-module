@@ -34,23 +34,16 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Set node
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      - uses: pnpm/setup@v3.2.0
         with:
-          node-version: lts/*
-          cache: pnpm
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Install
-        run: pnpm install
+          runtime: node@lts
+          cache: true
+          require-lockfile: true
 
       # Ensure npm 11.5.1 or later is installed
       - name: Update NPM
@@ -65,7 +58,7 @@ jobs:
           fi
 
       - name: Publish
-        run: pnpm -r publish --tag ${{ env.NPM_TAG }} --access public --no-git-checks
+        run: pnpm -r publish --registry=https://registry.npmjs.org --tag ${{ env.NPM_TAG }} --access public --no-git-checks
 
       - name: GitHub release
         run: pnpm dlx changelogithub
@@ -83,7 +76,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: danielroe/uppt/pr@2c9a289359311b9661cc99886a71121209b89d17 # v0.6.14
+      - uses: danielroe/uppt/pr@v0.6.14
         with:
           packages: ${{ env.RELEASE_PACKAGES }}
           prerelease: ${{ inputs.prerelease }}
@@ -105,7 +98,7 @@ jobs:
       contents: write
       actions: write
     steps:
-      - uses: danielroe/uppt/release@2c9a289359311b9661cc99886a71121209b89d17 # v0.6.14
+      - uses: danielroe/uppt/release@v0.6.14
         with:
           packages: ${{ env.RELEASE_PACKAGES }}
 
@@ -121,9 +114,18 @@ jobs:
     outputs:
       files: ${{ steps.pack.outputs.files }}
     steps:
-      - id: pack
-        uses: danielroe/uppt/pack@2c9a289359311b9661cc99886a71121209b89d17 # v0.6.14
+      - uses: actions/checkout@v6.1.0
         with:
+          persist-credentials: false
+      - uses: pnpm/setup@v3.2.0
+        with:
+          install: false
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - id: pack
+        uses: danielroe/uppt/pack@v0.6.14
+        with:
+          checkout: false
+          install: false
           packages: ${{ env.RELEASE_PACKAGES }}
 
   stage-publish:
@@ -137,7 +139,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: danielroe/uppt/publish@2c9a289359311b9661cc99886a71121209b89d17 # v0.6.14
+      - uses: danielroe/uppt/publish@v0.6.14
         with:
           files: ${{ needs.pack.outputs.files }}
           npm-tag: ${{ inputs.npm-tag }}
