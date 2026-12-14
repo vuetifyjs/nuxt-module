@@ -12,7 +12,7 @@ To develop and test the `vuetify-nuxt-module` package:
 
 1. Fork the `vuetify-nuxt-module` repository to your own GitHub account and then clone it to your local device.
 
-2. `vuetify-nuxt-module` uses pnpm v8. If you are working on multiple projects with different versions of pnpm, it's recommend to enable [Corepack](https://github.com/nodejs/corepack) by running `corepack enable`.
+2. Use the pnpm version pinned in `package.json`. If you work on projects with different pnpm versions, enable [Corepack](https://github.com/nodejs/corepack) by running `corepack enable`.
 
 3. Check out a branch where you can work and commit your changes:
 ```shell
@@ -21,9 +21,9 @@ git checkout -b my-new-branch
 
 5. Run `pnpm install` in `vuetify-nuxt-module`'s root folder
 
-6. Run `nr dev:prepare` in `vuetify-nuxt-module`'s root folder.
+6. Run `pnpm dev:prepare` in `vuetify-nuxt-module`'s root folder.
 
-7. Run `nr dev` in `vuetify-nuxt-module`'s root folder.
+7. Run `pnpm dev` for the main playground on Nuxt 4, `pnpm dev:nuxt3` for Nuxt 3, or `pnpm dev:nuxt5` for the Nuxt 5 nightly.
 
 ## Commit message convention
 
