@@ -43,6 +43,14 @@ fix: avoid SSR memory leak in VDialog
 docs: clarify module options
 ```
 
+## Staged releases
+
+The release workflow uses the existing tag-based publish process until the repository variable `UPPT_RELEASES` is set to `true`.
+
+Before enabling [uppt](https://github.com/danielroe/uppt), create a GitHub Environment named `npm` and allow releases from `v*` tags. Configure the `vuetify-nuxt-module` npm trusted publisher for this repository, `release.yml`, and the `npm` environment with `npm stage publish` access. GitHub Actions also needs permission to open release PRs.
+
+Once enabled, uppt opens a draft release PR. Merging it tags the release and stages the package on npm for approval. To cut a prerelease, dispatch the release workflow on `main` and set `prerelease` to an identifier such as `rc`.
+
 <!--
 ## Running tests
 
