@@ -65,9 +65,33 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  release-pr:
+  preview:
     if: |
-      vars.UPPT_RELEASES == 'true'
+      github.repository == 'vuetifyjs/nuxt-module'
+      && github.ref == 'refs/heads/main'
+      && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && vars.UPPT_RELEASES == 'true'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.publish.outputs.sha }}
+      url: ${{ steps.publish.outputs.urls }}
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/setup@v3.2.0
+        with:
+          require-lockfile: true
+      - id: publish
+        run: pnpm dlx pkg-pr-new@0.0.95 publish "$RELEASE_PACKAGES" --compact --no-template --pnpm --comment=off
+
+  release-pr:
+    needs: preview
+    if: |
+      !cancelled()
+      && vars.UPPT_RELEASES == 'true'
       && github.repository == 'vuetifyjs/nuxt-module'
       && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
       && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/v'))
@@ -81,6 +105,9 @@ jobs:
           packages: ${{ env.RELEASE_PACKAGES }}
           prerelease: ${{ inputs.prerelease }}
           title: 'chore(release): v{version}'
+          pr-notes: >-
+            ${{ needs.preview.result == 'success' && needs.preview.outputs.url
+                && format('Test the preview for commit `{0}` with `pnpm add {1}`.', needs.preview.outputs.sha, needs.preview.outputs.url) || '' }}
 
   tag-release:
     if: |
