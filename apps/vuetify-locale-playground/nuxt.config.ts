@@ -28,7 +28,7 @@ export default defineNuxtConfig({
     }],
     defaultLocale: 'en',
     strategy: 'no_prefix', // or 'prefix_except_default'
-    vueI18n: '../i18n.config.ts',
+    vueI18n: '~~/i18n.config.ts',
   },
   vite: {
     clearScreen: false,
