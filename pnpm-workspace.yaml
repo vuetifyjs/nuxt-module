@@ -28,9 +28,9 @@ catalog:
   '@mdi/js': ^7.4.47
   # do not use `latest`: the dist-tag currently points at 4.0.0-alpha.x
   '@nuxt/devtools': ^3.4.1
-  '@nuxt/kit': ^4.5.2
+  '@nuxt/kit': ^4.7.1
   '@nuxt/module-builder': ^1.0.3
-  '@nuxt/schema': ^4.5.2
+  '@nuxt/schema': ^4.7.1
   '@nuxt/test-utils': ^4.1.0
   '@nuxtjs/i18n': ^10.6.0
   '@parcel/watcher': ^2.6.0
@@ -60,7 +60,7 @@ catalog:
   moment: ^2.30.1
   moment-hijri: ^3.0.0
   moment-jalaali: 0.9.2
-  nuxt: ^4.5.2
+  nuxt: ^4.7.1
   pathe: ^2.0.3
   perfect-debounce: ^2.1.0
   playwright-core: ^1.62.1
@@ -81,7 +81,7 @@ catalog:
   vitepress: 2.0.0-alpha.19
   vitepress-plugin-llms: ^1.13.5
   vitest: ^4.1.11
-  vue: ^3.5.41
+  vue: ^3.5.47
   vue-tsc: ^3.3.11
   vuetify: ^4.4.0
   workbox-build: ^7.4.1
@@ -103,6 +103,12 @@ allowBuilds:
   lefthook: true
   sharp: true
 catalogs:
+  nuxt3:
+    nuxt: 3.21.11
+    vite: ^7.3.6
+  nuxt5:
+    nitro: 3.0.261211-rc
+    nuxt: npm:nuxt-nightly@5x
   vuetify3:
     vuetify: ^3.7.0
 minimumReleaseAgeExclude:
