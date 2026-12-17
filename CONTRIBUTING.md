@@ -12,7 +12,7 @@ To develop and test the `vuetify-nuxt-module` package:
 
 1. Fork the `vuetify-nuxt-module` repository to your own GitHub account and then clone it to your local device.
 
-2. Use the pnpm version pinned in `package.json`. If you work on projects with different pnpm versions, enable [Corepack](https://github.com/nodejs/corepack) by running `corepack enable`.
+2. Use Node.js 26 LTS and pnpm 12, pinned in `package.json`. The `.node-version` and `.nvmrc` files provide the same Node.js version for local version managers. If you use [Corepack](https://github.com/nodejs/corepack), install it with `npm install --global corepack` and run `corepack enable`.
 
 3. Check out a branch where you can work and commit your changes:
 ```shell
