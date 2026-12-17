@@ -20,9 +20,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v6
-      - run: pnpm install
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@v3.2.0
+        with:
+          require-lockfile: true
       - run: pnpm prepack
       - run: pnpm dlx pkg-pr-new publish packages/vuetify-nuxt-module --compact --no-template --pnpm
         env:

@@ -2,32 +2,48 @@ name: Release
 
 on:
   push:
+    branches:
+      - main
+      - 'release/v*'
     tags:
       - 'v*'
+  pull_request:
+    branches: [main]
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: 'Optional prerelease identifier such as rc or beta'
+        type: string
+        default: ''
+      npm-tag:
+        description: 'Optional npm dist-tag override for staging a release'
+        type: string
+        default: ''
+
+permissions: {}
+
+env:
+  RELEASE_PACKAGES: packages/vuetify-nuxt-module
 
 jobs:
   release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && vars.UPPT_RELEASES != 'true'
     permissions:
       id-token: write
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6.1.0
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set node
-        uses: actions/setup-node@v6
+      - uses: pnpm/setup@v3.2.0
         with:
-          node-version: lts/*
-          cache: pnpm
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Install
-        run: pnpm install
+          runtime: node@lts
+          cache: true
+          require-lockfile: true
 
       # Ensure npm 11.5.1 or later is installed
       - name: Update NPM
@@ -42,9 +58,115 @@ jobs:
           fi
 
       - name: Publish
-        run: pnpm -r publish --tag ${{ env.NPM_TAG }} --access public --no-git-checks
+        run: pnpm -r publish --registry=https://registry.npmjs.org --tag ${{ env.NPM_TAG }} --access public --no-git-checks
 
       - name: GitHub release
         run: pnpm dlx changelogithub
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  preview:
+    if: |
+      github.repository == 'vuetifyjs/nuxt-module'
+      && github.ref == 'refs/heads/main'
+      && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && vars.UPPT_RELEASES == 'true'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.publish.outputs.sha }}
+      url: ${{ steps.publish.outputs.urls }}
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/setup@v3.2.0
+        with:
+          require-lockfile: true
+      - id: publish
+        run: pnpm dlx pkg-pr-new@0.0.95 publish "$RELEASE_PACKAGES" --compact --no-template --pnpm --comment=off
+
+  release-pr:
+    needs: preview
+    if: |
+      !cancelled()
+      && vars.UPPT_RELEASES == 'true'
+      && github.repository == 'vuetifyjs/nuxt-module'
+      && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: danielroe/uppt/pr@v0.6.14
+        with:
+          packages: ${{ env.RELEASE_PACKAGES }}
+          prerelease: ${{ inputs.prerelease }}
+          title: 'chore(release): v{version}'
+          pr-notes: >-
+            ${{ needs.preview.result == 'success' && needs.preview.outputs.url
+                && format('Test the preview for commit `{0}` with `pnpm add {1}`.', needs.preview.outputs.sha, needs.preview.outputs.url) || '' }}
+
+  tag-release:
+    if: |
+      vars.UPPT_RELEASES == 'true'
+      && github.repository == 'vuetifyjs/nuxt-module'
+      && github.event_name == 'pull_request'
+      && github.event.pull_request.merged == true
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && startsWith(github.event.pull_request.head.ref, 'release/v')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: danielroe/uppt/release@v0.6.14
+        with:
+          packages: ${{ env.RELEASE_PACKAGES }}
+
+  pack:
+    if: |
+      vars.UPPT_RELEASES == 'true'
+      && github.repository == 'vuetifyjs/nuxt-module'
+      && github.event_name == 'workflow_dispatch'
+      && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      files: ${{ steps.pack.outputs.files }}
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@v3.2.0
+        with:
+          install: false
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - id: pack
+        uses: danielroe/uppt/pack@v0.6.14
+        with:
+          checkout: false
+          install: false
+          packages: ${{ env.RELEASE_PACKAGES }}
+
+  stage-publish:
+    needs: pack
+    if: needs.pack.outputs.files != '' && needs.pack.outputs.files != '[]'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: stage-publish-${{ github.ref }}
+      cancel-in-progress: false
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: danielroe/uppt/publish@v0.6.14
+        with:
+          files: ${{ needs.pack.outputs.files }}
+          npm-tag: ${{ inputs.npm-tag }}
