@@ -74,6 +74,11 @@ export default defineNuxtPlugin({
     await nuxtApp.hooks.callHook('vuetify:configuration', { isDev, vuetifyOptions })
     await nuxtApp.hooks.callHook('vuetify:before-create', { isDev, vuetifyOptions })
     const vuetify = createVuetify(vuetifyOptions)
+    // SSR never unmounts the app, so locale subscriptions can retain the request.
+    if (import.meta.server && typeof vuetify.unmount === 'function') {
+      nuxtApp.hook('app:rendered', vuetify.unmount)
+      nuxtApp.hook('app:error', vuetify.unmount)
+    }
     nuxtApp.vueApp.use(vuetify)${rulesPlugin}
     nuxtApp.provide('vuetify', vuetify)
     await nuxtApp.hooks.callHook('vuetify:ready', vuetify)
