@@ -1,0 +1,16 @@
+{
+  "name": "vuetify-nuxt3-playground",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build"
+  },
+  "devDependencies": {
+    "nuxt": "catalog:nuxt3",
+    "vite": "catalog:nuxt3",
+    "vue": "catalog:",
+    "vuetify": "catalog:",
+    "vuetify-nuxt-module": "workspace:*"
+  }
+}

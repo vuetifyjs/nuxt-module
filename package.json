@@ -1,11 +1,20 @@
 {
   "name": "vuetify-nuxt-module-workspace",
   "private": true,
-  "packageManager": "pnpm@11.7.0",
+  "packageManager": "pnpm@12.29.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.0",
+      "onFail": "download"
+    }
+  },
   "version": "1.0.0-rc.9",
   "scripts": {
     "prepack": "pnpm -C packages/vuetify-nuxt-module prepack",
     "dev": "pnpm -C apps/playground dev",
+    "dev:nuxt3": "pnpm -C apps/nuxt3-playground dev",
+    "dev:nuxt5": "pnpm -C apps/nuxt5-playground dev",
     "dev:multiple-json": "MULTIPLE_LANG_FILES=true pnpm -C apps/playground dev",
     "dev:prepare": "pnpm -C packages/vuetify-nuxt-module dev:prepare",
     "dev:prepare:multiple-json": "pnpm -C packages/vuetify-nuxt-module dev:prepare:multiple-json",

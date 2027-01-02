@@ -1,0 +1,17 @@
+{
+  "name": "vuetify-nuxt5-playground",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build"
+  },
+  "devDependencies": {
+    "nitro": "catalog:nuxt5",
+    "nuxt": "catalog:nuxt5",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vuetify": "catalog:",
+    "vuetify-nuxt-module": "workspace:*"
+  }
+}
